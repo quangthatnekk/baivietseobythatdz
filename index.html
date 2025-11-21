@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEO AI Writer Tool - E-E-A-T Optimized</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #1b8a8a;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .card h2 {
+            color: #1b8a8a;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #1b8a8a;
+            padding-bottom: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        input[type="text"],
+        input[type="password"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #1b8a8a;
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .btn-primary {
+            background: #1b8a8a;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background: #156d6d;
+        }
+        
+        .btn-primary:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .criteria-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .criteria-item {
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 6px;
+            border-left: 4px solid #1b8a8a;
+        }
+        
+        .criteria-item h3 {
+            color: #1b8a8a;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+        
+        .criteria-item p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .badge {
+            background: #e8f5f5;
+            color: #1b8a8a;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .output-section {
+            display: none;
+        }
+        
+        .output-section.active {
+            display: block;
+        }
+        
+        .score-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .score-card {
+            background: linear-gradient(135deg, #1b8a8a 0%, #156d6d 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .score-card h3 {
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+        
+        .score-card .value {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ddd;
+        }
+        
+        .tab {
+            padding: 12px 24px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .tab:hover {
+            color: #1b8a8a;
+        }
+        
+        .tab.active {
+            color: #1b8a8a;
+            border-bottom-color: #1b8a8a;
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .content-box {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            margin-bottom: 15px;
+            position: relative;
+            max-height: none;
+            overflow: visible;
+        }
+        
+        #articleContent h1, #articleContent h2, #articleContent h3 {
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: #1b8a8a;
+        }
+        
+        #articleContent p {
+            margin-bottom: 15px;
+        }
+        
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #1b8a8a;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+        
+        .copy-btn:hover {
+            background: #156d6d;
+        }
+        
+        .copy-btn.copied {
+            background: #28a745;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .loading.active {
+            display: block;
+        }
+        
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #1b8a8a;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .meta-item {
+            margin-bottom: 20px;
+        }
+        
+        .meta-item h3 {
+            color: #1b8a8a;
+            margin-bottom: 10px;
+        }
+        
+        .suggestion-section {
+            margin-bottom: 25px;
+        }
+        
+        .suggestion-section h3 {
+            color: #1b8a8a;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .suggestion-section ul {
+            padding-left: 20px;
+        }
+        
+        .suggestion-section li {
+            margin-bottom: 8px;
+            color: #555;
+        }
+        
+        @media (max-width: 768px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .criteria-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .score-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .tabs {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 SEO AI Writer Tool</h1>
+            <p class="subtitle">Tạo nội dung SEO tối ưu theo tiêu chí E-E-A-T của Google</p>
+        </header>
+
+        <div class="grid-container">
+            <!-- INPUT PANEL -->
+            <div class="card">
+                <h2>📝 Thông Tin Đầu Vào</h2>
+                <form id="seoForm">
+                    <div class="form-group">
+                        <label for="apiKey">🔑 Google Gemini API Key *</label>
+                        <input type="password" id="apiKey" placeholder="Nhập API key của bạn" required>
+                        <button type="button" onclick="testApiKey()" style="margin-top: 10px; padding: 8px 16px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer;">🧪 Test API Key</button>
+                        <div id="apiTestResult" style="margin-top: 10px; padding: 10px; border-radius: 4px; display: none;"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mainKeyword">🎯 Từ Khóa Chính *</label>
+                        <input type="text" id="mainKeyword" placeholder="VD: cách viết content SEO" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="secondaryKeywords">🔖 Từ Khóa Phụ</label>
+                        <textarea id="secondaryKeywords" placeholder="Nhập từ khóa phụ, mỗi từ khóa một dòng&#10;VD:&#10;SEO content&#10;viết bài chuẩn SEO&#10;tối ưu nội dung"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contentType">📄 Loại Nội Dung *</label>
+                        <select id="contentType" required>
+                            <option value="blog">Blog Post</option>
+                            <option value="guide">Hướng Dẫn</option>
+                            <option value="comparison">So Sánh</option>
+                            <option value="casestudy">Case Study</option>
+                            <option value="news">Tin Tức</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="targetAudience">👥 Đối Tượng Mục Tiêu</label>
+                        <input type="text" id="targetAudience" placeholder="VD: Marketer, Blogger, Doanh nghiệp SME">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="wordCount">📏 Độ Dài Bài Viết (từ)</label>
+                        <input type="number" id="wordCount" value="1500" min="500" max="5000">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="experience">💼 Kinh Nghiệm / Ví Dụ Thực Tế</label>
+                        <textarea id="experience" placeholder="Chia sẻ kinh nghiệm, số liệu, case study để tăng tính E-E-A-T&#10;VD: Đã tối ưu 50+ website, tăng traffic 200%"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label style="display: flex; align-items: center; cursor: pointer;">
+                            <input type="checkbox" id="autoImages" checked style="width: auto; margin-right: 10px;">
+                            <span>🖼️ Tự động thêm ảnh minh họa</span>
+                        </label>
+                        <p style="font-size: 0.85rem; color: #666; margin-top: 5px; margin-left: 30px;">Ảnh sẽ được thêm tự động vào bài viết (từ Picsum Photos)</p>
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="generateBtn">
+                        ✨ Tạo Bài Viết SEO
+                    </button>
+                </form>
+            </div>
+
+            <!-- CRITERIA DISPLAY PANEL -->
+            <div class="card">
+                <h2>🎯 Tiêu Chí E-E-A-T</h2>
+                <div class="criteria-grid">
+                    <div class="criteria-item">
+                        <h3>💡 Experience</h3>
+                        <p>Kinh nghiệm thực tế, ví dụ cụ thể, case study từ người viết</p>
+                    </div>
+                    <div class="criteria-item">
+                        <h3>🎓 Expertise</h3>
+                        <p>Chuyên môn sâu, kiến thức chuyên ngành, phân tích chuyên sâu</p>
+                    </div>
+                    <div class="criteria-item">
+                        <h3>⭐ Authority</h3>
+                        <p>Uy tín, trích dẫn nguồn đáng tin, liên kết chất lượng</p>
+                    </div>
+                    <div class="criteria-item">
+                        <h3>🔒 Trustworthiness</h3>
+                        <p>Độ tin cậy, thông tin chính xác, minh bạch nguồn gốc</p>
+                    </div>
+                </div>
+
+                <h2 style="margin-top: 30px;">✅ On-Page SEO Checklist</h2>
+                <div class="badges">
+                    <span class="badge">📌 Title Tag</span>
+                    <span class="badge">📝 Meta Description</span>
+                    <span class="badge">🏷️ H1 Tag</span>
+                    <span class="badge">📑 H2/H3 Structure</span>
+                    <span class="badge">📊 Word Count</span>
+                    <span class="badge">🎯 Keyword Density</span>
+                    <span class="badge">🔗 URL Friendly</span>
+                    <span class="badge">🖼️ Multimedia</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- LOADING -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Đang tạo nội dung SEO tối ưu... Vui lòng đợi trong giây lát.</p>
+        </div>
+
+        <!-- OUTPUT SECTION -->
+        <div class="output-section" id="outputSection">
+            <!-- SCORE CARDS -->
+            <div class="score-cards">
+                <div class="score-card">
+                    <h3>Số Lần Từ Khóa</h3>
+                    <div class="value" id="keywordCount">0</div>
+                </div>
+                <div class="score-card">
+                    <h3>Số Từ</h3>
+                    <div class="value" id="actualWordCount">0</div>
+                </div>
+                <div class="score-card">
+                    <h3>Mật Độ Từ Khóa</h3>
+                    <div class="value" id="keywordDensity">0%</div>
+                </div>
+                <div class="score-card">
+                    <h3>Độ Dài Nội Dung</h3>
+                    <div class="value" id="contentLength">Tốt</div>
+                </div>
+            </div>
+
+            <!-- TABS -->
+            <div class="card">
+                <div class="tabs">
+                    <button class="tab active" data-tab="article">📝 Bài Viết</button>
+                    <button class="tab" data-tab="meta">🏷️ Meta Tags</button>
+                    <button class="tab" data-tab="prompt">💡 Prompt</button>
+                    <button class="tab" data-tab="suggestions">💬 Gợi Ý</button>
+                </div>
+
+                <!-- TAB: Bài Viết -->
+                <div class="tab-content active" id="article">
+                    <div class="content-box">
+                        <button class="copy-btn" onclick="copyContent('articleContent')">📋 Sao Chép</button>
+                        <div id="articleContent" style="padding-right: 100px; line-height: 1.8; max-height: none; overflow: visible; white-space: normal;"></div>
+                    </div>
+                    <div style="text-align: center; margin-top: 15px;">
+                        <button id="continueBtn" onclick="continueArticle()" style="display: none; padding: 12px 24px; background: #28a745; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 1rem; font-weight: 600;">
+                            ✍️ Viết Tiếp Phần Còn Lại
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAB: Meta Tags -->
+                <div class="tab-content" id="meta">
+                    <div class="content-box">
+                        <button class="copy-btn" onclick="copyContent('metaContent')">📋 Sao Chép</button>
+                        <div id="metaContent">
+                            <div class="meta-item">
+                                <h3>📌 Title Tag</h3>
+                                <p id="metaTitle"></p>
+                            </div>
+                            <div class="meta-item">
+                                <h3>📝 Meta Description</h3>
+                                <p id="metaDescription"></p>
+                            </div>
+                            <div class="meta-item">
+                                <h3>🔗 URL Slug</h3>
+                                <p id="urlSlug"></p>
+                            </div>
+                            <div class="meta-item">
+                                <h3>📊 Schema Markup (JSON-LD)</h3>
+                                <pre id="schemaMarkup" style="background: #f0f0f0; padding: 15px; border-radius: 4px; overflow-x: auto;"></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB: Prompt -->
+                <div class="tab-content" id="prompt">
+                    <div class="content-box">
+                        <button class="copy-btn" onclick="copyContent('promptContent')">📋 Sao Chép</button>
+                        <div id="promptContent" style="white-space: pre-wrap; padding-right: 100px;"></div>
+                    </div>
+                </div>
+
+                <!-- TAB: Gợi Ý -->
+                <div class="tab-content" id="suggestions">
+                    <div class="content-box">
+                        <button class="copy-btn" onclick="copyContent('suggestionsContent')">📋 Sao Chép</button>
+                        <div id="suggestionsContent"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let generatedData = {};
+
+        // Load saved API key from localStorage on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedApiKey = localStorage.getItem('gemini_api_key');
+            if (savedApiKey) {
+                document.getElementById('apiKey').value = savedApiKey;
+            }
+        });
+
+        // Save API key to localStorage when changed
+        document.getElementById('apiKey').addEventListener('change', (e) => {
+            const apiKey = e.target.value.trim();
+            if (apiKey) {
+                localStorage.setItem('gemini_api_key', apiKey);
+            }
+        });
+
+        // Test API Key function
+        async function testApiKey() {
+            const apiKey = document.getElementById('apiKey').value.trim();
+            const resultDiv = document.getElementById('apiTestResult');
+            
+            if (!apiKey) {
+                resultDiv.style.display = 'block';
+                resultDiv.style.background = '#f8d7da';
+                resultDiv.style.color = '#721c24';
+                resultDiv.innerHTML = '❌ Vui lòng nhập API key trước!';
+                return;
+            }
+
+            resultDiv.style.display = 'block';
+            resultDiv.style.background = '#fff3cd';
+            resultDiv.style.color = '#856404';
+            resultDiv.innerHTML = '⏳ Đang kiểm tra API key...';
+
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        contents: [{
+                            parts: [{
+                                text: 'Hello, this is a test.'
+                            }]
+                        }]
+                    })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    resultDiv.style.background = '#d4edda';
+                    resultDiv.style.color = '#155724';
+                    resultDiv.innerHTML = '✅ API key hợp lệ! Bạn có thể sử dụng để tạo nội dung.';
+                } else {
+                    const errorData = await response.json().catch(() => ({}));
+                    resultDiv.style.background = '#f8d7da';
+                    resultDiv.style.color = '#721c24';
+                    resultDiv.innerHTML = `❌ API key không hợp lệ!<br><br>
+                        <strong>Lỗi:</strong> ${errorData.error?.message || 'Unknown error'}<br>
+                        <strong>Status:</strong> ${response.status}<br><br>
+                        <strong>Giải pháp:</strong><br>
+                        1. Kiểm tra API key có đúng không<br>
+                        2. Enable "Generative Language API" tại <a href="https://console.cloud.google.com/apis/library/generativelanguage.googleapis.com" target="_blank" style="color: #0066cc;">Google Cloud Console</a><br>
+                        3. Tạo API key mới tại <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color: #0066cc;">AI Studio</a>`;
+                }
+            } catch (error) {
+                resultDiv.style.background = '#f8d7da';
+                resultDiv.style.color = '#721c24';
+                resultDiv.innerHTML = `❌ Lỗi kết nối: ${error.message}<br><br>Kiểm tra kết nối internet của bạn.`;
+            }
+        }
+
+        // Tab switching
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                const targetTab = tab.dataset.tab;
+                
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                tab.classList.add('active');
+                document.getElementById(targetTab).classList.add('active');
+            });
+        });
+
+        // Form submission
+        document.getElementById('seoForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const apiKey = document.getElementById('apiKey').value.trim();
+            const mainKeyword = document.getElementById('mainKeyword').value.trim();
+            const secondaryKeywords = document.getElementById('secondaryKeywords').value.trim();
+            const contentType = document.getElementById('contentType').value;
+            const targetAudience = document.getElementById('targetAudience').value.trim();
+            const wordCount = document.getElementById('wordCount').value;
+            const experience = document.getElementById('experience').value.trim();
+
+            if (!apiKey || !mainKeyword) {
+                alert('Vui lòng nhập API Key và Từ khóa chính!');
+                return;
+            }
+
+            // Show loading
+            document.getElementById('loading').classList.add('active');
+            document.getElementById('outputSection').classList.remove('active');
+            document.getElementById('generateBtn').disabled = true;
+
+            // Build prompt
+            const prompt = buildPrompt(mainKeyword, secondaryKeywords, contentType, targetAudience, wordCount, experience);
+            
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        contents: [{
+                            parts: [{
+                                text: prompt
+                            }]
+                        }],
+                        generationConfig: {
+                            temperature: 0.7,
+                            maxOutputTokens: 8000,
+                        }
+                    })
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json().catch(() => ({}));
+                    console.error('API Error:', errorData);
+                    throw new Error('API request failed. Status: ' + response.status + '. Vui lòng kiểm tra API key.');
+                }
+
+                const data = await response.json();
+                const generatedText = data.candidates[0].content.parts[0].text;
+
+                // Parse and display results
+                parseAndDisplayResults(generatedText, mainKeyword, prompt);
+
+            } catch (error) {
+                console.error('Full error:', error);
+                let errorMsg = 'Lỗi: ' + error.message;
+                if (error.message.includes('API request failed')) {
+                    errorMsg += '\n\nVui lòng kiểm tra:\n';
+                    errorMsg += '1. API key có đúng không?\n';
+                    errorMsg += '2. API key đã được kích hoạt chưa?\n';
+                    errorMsg += '3. Lấy API key mới tại: https://aistudio.google.com/app/apikey';
+                }
+                alert(errorMsg);
+            } finally {
+                document.getElementById('loading').classList.remove('active');
+                document.getElementById('generateBtn').disabled = false;
+            }
+        });
+
+        function buildPrompt(mainKeyword, secondaryKeywords, contentType, targetAudience, wordCount, experience) {
+            const contentTypeMap = {
+                'blog': 'bài viết blog',
+                'guide': 'hướng dẫn chi tiết',
+                'comparison': 'bài so sánh',
+                'casestudy': 'case study',
+                'news': 'bài tin tức'
+            };
+
+            return `Bạn là chuyên gia SEO và content writer chuyên nghiệp với nhiều năm kinh nghiệm.
+
+NHIỆM VỤ: Viết một ${contentTypeMap[contentType]} về "${mainKeyword}" tuân thủ nghiêm ngặt tiêu chí E-E-A-T của Google.
+
+THÔNG TIN ĐẦU VÀO:
+- Từ khóa chính: ${mainKeyword}
+- Từ khóa phụ: ${secondaryKeywords || 'Không có'}
+- Đối tượng mục tiêu: ${targetAudience || 'Người dùng chung'}
+- Độ dài mục tiêu: ${wordCount} từ
+- Kinh nghiệm/Ví dụ: ${experience || 'Không có'}
+
+YÊU CẦU E-E-A-T:
+1. EXPERIENCE (Kinh nghiệm): Thể hiện kinh nghiệm thực tế, ví dụ cụ thể, case study
+2. EXPERTISE (Chuyên môn): Kiến thức chuyên sâu, phân tích chuyên môn, thuật ngữ chính xác
+3. AUTHORITY (Uy tín): Trích dẫn nguồn đáng tin, số liệu thống kê, nghiên cứu
+4. TRUSTWORTHINESS (Tin cậy): Thông tin chính xác, cập nhật, minh bạch
+
+YÊU CẦU ON-PAGE SEO:
+- Mật độ từ khóa: 1.5-2.5% (không quá 3%)
+- Cấu trúc: H1 (1 cái) → H2 (3-5 cái) → H3 (nếu cần)
+- Đoạn mở đầu: Hook + giới thiệu vấn đề (100-150 từ)
+- Nội dung chính: Chia thành các phần rõ ràng với H2/H3
+- FAQ: 3-5 câu hỏi thường gặp
+- Kết luận: Tóm tắt + CTA mạnh mẽ
+- Độ dài: Đạt ${wordCount} từ
+
+ĐỊNH DẠNG OUTPUT (BẮT BUỘC):
+Trả về theo format sau, phân tách bằng dấu "---":
+
+[TITLE]
+(Title tag 50-60 ký tự, có từ khóa chính)
+
+[META_DESCRIPTION]
+(Meta description 150-160 ký tự, hấp dẫn, có CTA)
+
+[URL_SLUG]
+(URL slug thân thiện SEO, dùng dấu gạch ngang)
+
+[ARTICLE]
+(Nội dung bài viết ĐẦY ĐỦ với cấu trúc H1, H2, H3, đoạn văn)
+
+**LƯU Ý QUAN TRỌNG:**
+- Viết ĐẦY ĐỦ tất cả các phần từ đầu đến cuối
+- Bao gồm FAQ (3-5 câu hỏi thường gặp)
+- Kết luận rõ ràng với CTA
+- Không bỏ sót phần nào
+- Đảm bảo đạt đủ ${wordCount} từ
+
+---
+
+Hãy viết nội dung chất lượng cao, tự nhiên, không nhồi nhét từ khóa!`;
+        }
+
+        function parseAndDisplayResults(generatedText, mainKeyword, prompt) {
+            // Parse sections
+            const titleMatch = generatedText.match(/\[TITLE\]\s*(.*?)(?=\[|$)/s);
+            const metaMatch = generatedText.match(/\[META_DESCRIPTION\]\s*(.*?)(?=\[|$)/s);
+            const urlMatch = generatedText.match(/\[URL_SLUG\]\s*(.*?)(?=\[|$)/s);
+            const articleMatch = generatedText.match(/\[ARTICLE\]\s*(.*?)(?=---|$)/s);
+
+            // Fix character encoding issues
+            const fixEncoding = (text) => {
+                return text
+                    .replace(/\\"/g, '"')
+                    .replace(/\\'/g, "'")
+                    .replace(/â€"/g, '—')
+                    .replace(/â€"/g, '–')
+                    .replace(/â€œ/g, '"')
+                    .replace(/â€/g, '"')
+                    .replace(/â€™/g, "'")
+                    .replace(/â€¦/g, '...')
+                    .replace(/Ã /g, 'à')
+                    .replace(/Ã¡/g, 'á')
+                    .replace(/Ã¢/g, 'â')
+                    .replace(/Ã£/g, 'ã')
+                    .replace(/Ã¨/g, 'è')
+                    .replace(/Ã©/g, 'é')
+                    .replace(/Ãª/g, 'ê')
+                    .replace(/Ã¬/g, 'ì')
+                    .replace(/Ã­/g, 'í')
+                    .replace(/Ã²/g, 'ò')
+                    .replace(/Ã³/g, 'ó')
+                    .replace(/Ã´/g, 'ô')
+                    .replace(/Ã¹/g, 'ù')
+                    .replace(/Ãº/g, 'ú')
+                    .replace(/Ã½/g, 'ý');
+            };
+
+            const title = titleMatch ? fixEncoding(titleMatch[1].trim()) : 'Không tìm thấy title';
+            const metaDesc = metaMatch ? fixEncoding(metaMatch[1].trim()) : 'Không tìm thấy meta description';
+            const urlSlug = urlMatch ? urlMatch[1].trim() : mainKeyword.toLowerCase().replace(/\s+/g, '-');
+            let article = articleMatch ? fixEncoding(articleMatch[1].trim()) : fixEncoding(generatedText);
+
+            // Calculate SEO metrics
+            const wordCount = article.split(/\s+/).length;
+            const keywordRegex = new RegExp(mainKeyword, 'gi');
+            const keywordMatches = article.match(keywordRegex) || [];
+            const keywordCount = keywordMatches.length;
+            const keywordDensity = ((keywordCount / wordCount) * 100).toFixed(2);
+            
+            let contentLengthStatus = 'Ngắn';
+            if (wordCount >= 1500) contentLengthStatus = 'Xuất sắc';
+            else if (wordCount >= 1000) contentLengthStatus = 'Tốt';
+            else if (wordCount >= 500) contentLengthStatus = 'Trung bình';
+
+            // Update score cards
+            document.getElementById('keywordCount').textContent = keywordCount;
+            document.getElementById('actualWordCount').textContent = wordCount;
+            document.getElementById('keywordDensity').textContent = keywordDensity + '%';
+            document.getElementById('contentLength').textContent = contentLengthStatus;
+
+            // Add images to article if enabled
+            const autoImages = document.getElementById('autoImages').checked;
+            
+            if (autoImages) {
+                article = addImagesToArticle(article, mainKeyword);
+                // Convert markdown to HTML
+                article = convertMarkdownToHTML(article);
+                // Display article with HTML rendering
+                document.getElementById('articleContent').innerHTML = article;
+            } else {
+                // Convert markdown to HTML for text-only version
+                article = convertMarkdownToHTML(article);
+                document.getElementById('articleContent').innerHTML = article;
+            }
+
+            // Display meta tags
+            document.getElementById('metaTitle').textContent = title;
+            document.getElementById('metaDescription').textContent = metaDesc;
+            document.getElementById('urlSlug').textContent = urlSlug;
+
+            // Generate schema markup
+            const schema = {
+                "@context": "https://schema.org",
+                "@type": "Article",
+                "headline": title,
+                "description": metaDesc,
+                "author": {
+                    "@type": "Person",
+                    "name": "Your Name"
+                },
+                "datePublished": new Date().toISOString(),
+                "dateModified": new Date().toISOString()
+            };
+            document.getElementById('schemaMarkup').textContent = JSON.stringify(schema, null, 2);
+
+            // Display prompt
+            document.getElementById('promptContent').textContent = prompt;
+
+            // Generate suggestions
+            generateSuggestions(keywordDensity, wordCount, article, keywordCount);
+
+            // Show output section
+            document.getElementById('outputSection').classList.add('active');
+            document.getElementById('outputSection').scrollIntoView({ behavior: 'smooth' });
+            
+            // Show continue button
+            document.getElementById('continueBtn').style.display = 'inline-block';
+        }
+
+        async function generateImageFromUnsplash(keyword) {
+            try {
+                // Use Unsplash Source API (no API key needed)
+                const searchTerm = encodeURIComponent(keyword);
+                const randomSeed = Math.floor(Math.random() * 10000);
+                const imageUrl = `https://source.unsplash.com/800x450/?${searchTerm}&sig=${randomSeed}`;
+                
+                // Test if image loads
+                return new Promise((resolve) => {
+                    const img = new Image();
+                    img.onload = () => resolve(imageUrl);
+                    img.onerror = () => resolve(null);
+                    img.src = imageUrl;
+                });
+            } catch (error) {
+                console.error('Error fetching image:', error);
+                return null;
+            }
+        }
+        
+        async function generateImageWithPexels(keyword) {
+            try {
+                // Use Pexels API (free, no key needed for basic)
+                const searchTerm = encodeURIComponent(keyword);
+                const response = await fetch(`https://api.pexels.com/v1/search?query=${searchTerm}&per_page=1`, {
+                    headers: {
+                        'Authorization': 'YOUR_PEXELS_API_KEY' // Optional: add your key for better results
+                    }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.photos && data.photos[0]) {
+                        return data.photos[0].src.large;
+                    }
+                }
+            } catch (error) {
+                console.error('Error fetching from Pexels:', error);
+            }
+            return null;
+        }
+
+        function convertMarkdownToHTML(text) {
+            // Convert markdown headers to HTML
+            text = text.replace(/^### (.*$)/gim, '<h3 style="color: #1b8a8a; margin-top: 25px; margin-bottom: 12px; font-size: 1.3rem;">$1</h3>');
+            text = text.replace(/^## (.*$)/gim, '<h2 style="color: #1b8a8a; margin-top: 30px; margin-bottom: 15px; font-size: 1.6rem;">$1</h2>');
+            text = text.replace(/^# (.*$)/gim, '<h1 style="color: #1b8a8a; margin-top: 20px; margin-bottom: 15px; font-size: 2rem;">$1</h1>');
+            
+            // Convert bold **text** to <strong>
+            text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            
+            // Convert italic *text* to <em>
+            text = text.replace(/\*(.*?)\*/g, '<em>$1</em>');
+            
+            // Convert line breaks
+            text = text.replace(/\n\n/g, '</p><p style="margin-bottom: 15px; line-height: 1.8;">');
+            text = text.replace(/\n/g, '<br>');
+            
+            // Wrap in paragraph
+            text = '<p style="margin-bottom: 15px; line-height: 1.8;">' + text + '</p>';
+            
+            return text;
+        }
+
+        function addImagesToArticle(article, keyword) {
+            // Store keyword globally for onclick handlers
+            window.currentKeyword = keyword;
+            
+            // Split article into sections by H2 headers (before markdown conversion)
+            const sections = article.split(/(?=##\s)/);
+            let result = '';
+            
+            // Use Picsum Photos - reliable free image API
+            const featuredId = Math.floor(Math.random() * 1000);
+            const featuredImg = document.createElement('div');
+            featuredImg.style.cssText = 'text-align: center; margin: 30px 0; background: #f9f9f9; padding: 20px; border-radius: 8px;';
+            
+            const img1 = document.createElement('img');
+            img1.src = `https://picsum.photos/800/450?random=${featuredId}`;
+            img1.alt = keyword;
+            img1.style.cssText = 'max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);';
+            
+            const caption1 = document.createElement('p');
+            caption1.style.cssText = 'font-size: 0.9rem; color: #666; margin-top: 8px;';
+            caption1.textContent = `📸 Hình ảnh minh họa về ${keyword}`;
+            
+            const note1 = document.createElement('p');
+            note1.style.cssText = 'font-size: 0.8rem; color: #999; margin-top: 4px;';
+            note1.textContent = 'Thay bằng ảnh thật của bạn để tăng SEO';
+            
+            featuredImg.appendChild(img1);
+            featuredImg.appendChild(caption1);
+            featuredImg.appendChild(note1);
+            
+            result += featuredImg.outerHTML + '\n\n';
+            
+            // Add images after every 2 sections
+            sections.forEach((section, index) => {
+                result += section;
+                
+                // Add image after every 2 sections (not the last one)
+                if ((index + 1) % 2 === 0 && index < sections.length - 1) {
+                    const sectionId = Math.floor(Math.random() * 1000);
+                    const sectionImg = document.createElement('div');
+                    sectionImg.style.cssText = 'text-align: center; margin: 25px 0; background: #f9f9f9; padding: 15px; border-radius: 8px;';
+                    
+                    const img2 = document.createElement('img');
+                    img2.src = `https://picsum.photos/800/450?random=${sectionId}`;
+                    img2.alt = `${keyword} - Hình minh họa ${Math.floor(index / 2) + 1}`;
+                    img2.style.cssText = 'max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);';
+                    
+                    const caption2 = document.createElement('p');
+                    caption2.style.cssText = 'font-size: 0.85rem; color: #666; margin-top: 8px;';
+                    caption2.textContent = `📷 Hình minh họa ${Math.floor(index / 2) + 1}`;
+                    
+                    sectionImg.appendChild(img2);
+                    sectionImg.appendChild(caption2);
+                    
+                    result += '\n\n' + sectionImg.outerHTML + '\n\n';
+                }
+            });
+            
+            return result;
+        }
+
+        let generatedImages = {};
+
+        async function generateFeaturedImage() {
+            const keyword = window.currentKeyword;
+            const container = document.getElementById('featured-img-container');
+            const btn = event.target;
+            
+            btn.disabled = true;
+            btn.textContent = '⏳ Đang tải ảnh...';
+            container.style.background = '#fff3cd';
+
+            const imageUrl = await generateImageFromUnsplash(keyword);
+            
+            if (imageUrl) {
+                generatedImages['featured'] = imageUrl;
+                container.innerHTML = `
+                    <img src="${imageUrl}" 
+                         alt="${keyword}" 
+                         style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    <p style="font-size: 0.9rem; color: #155724; margin-top: 8px; background: #d4edda; padding: 8px; border-radius: 4px;">✨ Ảnh từ Unsplash - Miễn phí sử dụng</p>
+                    <button onclick="generateFeaturedImage()" style="margin-top: 10px; padding: 6px 12px; background: #6c757d; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.9rem;">🔄 Đổi ảnh khác</button>
+                    <a href="${imageUrl}" download style="margin-left: 10px; padding: 6px 12px; background: #1b8a8a; color: white; text-decoration: none; border-radius: 4px; font-size: 0.9rem; display: inline-block;">💾 Tải xuống</a>
+                `;
+            } else {
+                btn.disabled = false;
+                btn.textContent = '❌ Thử lại';
+                container.style.background = '#f8d7da';
+                container.innerHTML += '<p style="color: #721c24; margin-top: 10px;">Không thể tải ảnh. Vui lòng thử lại.</p>';
+            }
+        }
+
+        async function generateSectionImage(index) {
+            const keyword = window.currentKeyword;
+            const container = document.getElementById(`section-img-${index}`);
+            const btn = event.target;
+            
+            btn.disabled = true;
+            btn.textContent = '⏳ Đang tải...';
+            container.style.background = '#fff3cd';
+
+            const imageUrl = await generateImageFromUnsplash(keyword);
+            
+            if (imageUrl) {
+                generatedImages[`section_${index}`] = imageUrl;
+                container.innerHTML = `
+                    <img src="${imageUrl}" 
+                         alt="${keyword} - Hình ${Math.floor(index / 2) + 1}" 
+                         style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    <p style="font-size: 0.85rem; color: #155724; margin-top: 8px; background: #d4edda; padding: 6px; border-radius: 4px;">✨ Ảnh từ Unsplash</p>
+                    <button onclick="generateSectionImage(${index})" style="margin-top: 8px; padding: 5px 10px; background: #6c757d; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.85rem;">🔄 Đổi ảnh</button>
+                `;
+            } else {
+                btn.disabled = false;
+                btn.textContent = '❌ Thử lại';
+                container.style.background = '#f8d7da';
+                container.innerHTML += '<p style="color: #721c24; margin-top: 10px; font-size: 0.9rem;">Không thể tải ảnh. Thử lại.</p>';
+            }
+        }
+
+        function generateSuggestions(density, wordCount, article, keywordCount) {
+            const suggestions = [];
+            const strengths = [];
+            const improvements = [];
+
+            // Analyze keyword density
+            if (density >= 1.5 && density <= 2.5) {
+                strengths.push('Mật độ từ khóa tối ưu (' + density + '%)');
+            } else if (density < 1.5) {
+                improvements.push('Tăng mật độ từ khóa lên 1.5-2.5% (hiện tại: ' + density + '%)');
+            } else {
+                improvements.push('Giảm mật độ từ khóa xuống 1.5-2.5% để tránh keyword stuffing (hiện tại: ' + density + '%)');
+            }
+
+            // Analyze word count
+            if (wordCount >= 1500) {
+                strengths.push('Độ dài nội dung xuất sắc (' + wordCount + ' từ)');
+            } else if (wordCount >= 1000) {
+                strengths.push('Độ dài nội dung tốt (' + wordCount + ' từ)');
+            } else {
+                improvements.push('Tăng độ dài nội dung lên ít nhất 1500 từ (hiện tại: ' + wordCount + ' từ)');
+            }
+
+            // Check H1
+            const h1Count = (article.match(/^#\s/gm) || []).length;
+            if (h1Count === 1) {
+                strengths.push('Có đúng 1 thẻ H1');
+            } else if (h1Count === 0) {
+                improvements.push('Thêm thẻ H1 cho bài viết');
+            } else {
+                improvements.push('Chỉ nên có 1 thẻ H1 (hiện tại: ' + h1Count + ')');
+            }
+
+            // Check H2
+            const h2Count = (article.match(/^##\s/gm) || []).length;
+            if (h2Count >= 3 && h2Count <= 6) {
+                strengths.push('Cấu trúc H2 tốt (' + h2Count + ' thẻ)');
+            } else if (h2Count < 3) {
+                improvements.push('Thêm thẻ H2 để cải thiện cấu trúc (nên có 3-6 thẻ)');
+            }
+
+            // E-E-A-T checks
+            if (article.toLowerCase().includes('kinh nghiệm') || article.toLowerCase().includes('thực tế')) {
+                strengths.push('Có thể hiện yếu tố Experience (Kinh nghiệm)');
+            } else {
+                improvements.push('Thêm kinh nghiệm thực tế, case study để tăng tính E-E-A-T');
+            }
+
+            if (article.toLowerCase().includes('nghiên cứu') || article.toLowerCase().includes('theo')) {
+                strengths.push('Có trích dẫn nguồn, tăng Authority');
+            } else {
+                improvements.push('Thêm trích dẫn từ nguồn uy tín để tăng Authority');
+            }
+
+            // Build HTML
+            let html = '<div class="suggestion-section">';
+            html += '<h3>📊 Phân Tích Tổng Quan</h3>';
+            html += '<p>Bài viết có <strong>' + wordCount + '</strong> từ với mật độ từ khóa <strong>' + density + '%</strong>. ';
+            html += 'Từ khóa xuất hiện <strong>' + keywordCount + '</strong> lần trong nội dung.</p>';
+            html += '</div>';
+
+            if (strengths.length > 0) {
+                html += '<div class="suggestion-section">';
+                html += '<h3>✅ Điểm Mạnh</h3>';
+                html += '<ul>';
+                strengths.forEach(s => html += '<li>' + s + '</li>');
+                html += '</ul></div>';
+            }
+
+            if (improvements.length > 0) {
+                html += '<div class="suggestion-section">';
+                html += '<h3>🔧 Cần Cải Thiện</h3>';
+                html += '<ul>';
+                improvements.forEach(i => html += '<li>' + i + '</li>');
+                html += '</ul></div>';
+            }
+
+            html += '<div class="suggestion-section">';
+            html += '<h3>💡 Gợi Ý Bổ Sung</h3>';
+            html += '<ul>';
+            const hasImages = document.getElementById('autoImages').checked;
+            if (hasImages) {
+                html += '<li>✅ Đã tự động thêm ảnh minh họa vào bài viết</li>';
+                html += '<li>Ảnh được tải từ Picsum Photos (miễn phí sử dụng)</li>';
+                html += '<li><strong>Quan trọng:</strong> Thay bằng ảnh thật của bạn để tăng SEO và tính độc đáo</li>';
+                html += '<li>Tối ưu alt text cho ảnh với từ khóa chính</li>';
+            } else {
+                html += '<li>Thêm hình ảnh, infographic để tăng tính trực quan</li>';
+            }
+            html += '<li>Thêm internal links đến các bài viết liên quan</li>';
+            html += '<li>Thêm external links đến nguồn uy tín</li>';
+            html += '<li>Tối ưu alt text cho hình ảnh với từ khóa</li>';
+            html += '<li>Thêm Table of Contents nếu bài viết dài</li>';
+            html += '<li>Cập nhật nội dung định kỳ để giữ tính fresh</li>';
+            html += '<li>Nén và tối ưu kích thước hình ảnh trước khi upload</li>';
+            html += '</ul></div>';
+
+            document.getElementById('suggestionsContent').innerHTML = html;
+        }
+
+        async function continueArticle() {
+            const apiKey = document.getElementById('apiKey').value.trim();
+            const mainKeyword = window.currentKeyword;
+            const currentArticle = document.getElementById('articleContent').innerText;
+            
+            if (!apiKey) {
+                alert('Vui lòng nhập API key!');
+                return;
+            }
+
+            const continueBtn = document.getElementById('continueBtn');
+            continueBtn.disabled = true;
+            continueBtn.textContent = '⏳ Đang viết tiếp...';
+
+            const prompt = `Tiếp tục viết phần còn lại của bài viết về "${mainKeyword}".
+
+Nội dung đã viết:
+${currentArticle}
+
+Yêu cầu:
+- Tiếp tục từ đoạn cuối cùng
+- Viết thêm các phần còn thiếu
+- Bao gồm FAQ (3-5 câu hỏi)
+- Kết luận với CTA mạnh mẽ
+- Giữ phong cách và tone giống phần trước
+- Tuân thủ E-E-A-T
+
+Chỉ trả về phần tiếp theo, không lặp lại nội dung đã có.`;
+
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        contents: [{
+                            parts: [{
+                                text: prompt
+                            }]
+                        }],
+                        generationConfig: {
+                            temperature: 0.7,
+                            maxOutputTokens: 8000,
+                        }
+                    })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    let continuedText = data.candidates[0].content.parts[0].text;
+                    
+                    // Fix encoding
+                    const fixEncoding = (text) => {
+                        return text
+                            .replace(/\\"/g, '"')
+                            .replace(/\\'/g, "'");
+                    };
+                    continuedText = fixEncoding(continuedText);
+                    
+                    // Convert markdown to HTML
+                    continuedText = convertMarkdownToHTML(continuedText);
+                    
+                    // Append to existing article
+                    document.getElementById('articleContent').innerHTML += '<hr style="margin: 30px 0; border: 1px solid #ddd;">' + continuedText;
+                    
+                    // Update word count
+                    const fullText = document.getElementById('articleContent').innerText;
+                    const wordCount = fullText.split(/\s+/).length;
+                    document.getElementById('actualWordCount').textContent = wordCount;
+                    
+                    // Hide continue button
+                    continueBtn.style.display = 'none';
+                    
+                    alert('✅ Đã viết tiếp thành công! Bài viết đã được cập nhật.');
+                } else {
+                    throw new Error('Không thể viết tiếp');
+                }
+            } catch (error) {
+                alert('Lỗi: ' + error.message);
+                continueBtn.disabled = false;
+                continueBtn.textContent = '✍️ Viết Tiếp Phần Còn Lại';
+            }
+        }
+
+        function copyContent(elementId) {
+            const element = document.getElementById(elementId);
+            let textToCopy = '';
+
+            if (elementId === 'metaContent') {
+                textToCopy = `Title: ${document.getElementById('metaTitle').textContent}\n\n`;
+                textToCopy += `Meta Description: ${document.getElementById('metaDescription').textContent}\n\n`;
+                textToCopy += `URL Slug: ${document.getElementById('urlSlug').textContent}\n\n`;
+                textToCopy += `Schema Markup:\n${document.getElementById('schemaMarkup').textContent}`;
+            } else if (elementId === 'suggestionsContent') {
+                textToCopy = element.innerText;
+            } else {
+                textToCopy = element.textContent;
+            }
+
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const btn = element.parentElement.querySelector('.copy-btn');
+                const originalText = btn.textContent;
+                btn.textContent = '✅ Đã Sao Chép!';
+                btn.classList.add('copied');
+                
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
