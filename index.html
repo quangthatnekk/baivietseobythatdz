@@ -748,6 +748,14 @@ THÔNG TIN ĐẦU VÀO:
 - Độ dài mục tiêu: ${wordCount} từ
 - Kinh nghiệm/Ví dụ: ${experience || 'Không có'}
 
+⚠️ QUAN TRỌNG - KIỂM SOÁT ĐỘ DÀI:
+- Độ dài BẮT BUỘC: ${wordCount} từ (±10%)
+- Tối thiểu: ${Math.floor(wordCount * 0.9)} từ
+- Tối đa: ${Math.ceil(wordCount * 1.1)} từ
+- KHÔNG ĐƯỢC vượt quá giới hạn này
+- Viết ngắn gọn, súc tích, đi thẳng vào vấn đề
+- Tránh lặp lại, dài dòng
+
 YÊU CẦU E-E-A-T:
 1. EXPERIENCE (Kinh nghiệm): Thể hiện kinh nghiệm thực tế, ví dụ cụ thể, case study
 2. EXPERTISE (Chuyên môn): Kiến thức chuyên sâu, phân tích chuyên môn, thuật ngữ chính xác
@@ -756,12 +764,12 @@ YÊU CẦU E-E-A-T:
 
 YÊU CẦU ON-PAGE SEO:
 - Mật độ từ khóa: 1.5-2.5% (không quá 3%)
-- Cấu trúc: H1 (1 cái) → H2 (3-5 cái) → H3 (nếu cần)
-- Đoạn mở đầu: Hook + giới thiệu vấn đề (100-150 từ)
+- Cấu trúc: H1 (1 cái) → H2 (3-4 cái) → H3 (nếu cần)
+- Đoạn mở đầu: Hook + giới thiệu vấn đề (80-100 từ)
 - Nội dung chính: Chia thành các phần rõ ràng với H2/H3
-- FAQ: 3-5 câu hỏi thường gặp
-- Kết luận: Tóm tắt + CTA mạnh mẽ
-- Độ dài: Đạt ${wordCount} từ
+- FAQ: 3 câu hỏi thường gặp (ngắn gọn)
+- Kết luận: Tóm tắt + CTA mạnh mẽ (50-80 từ)
+- Độ dài: CHÍNH XÁC ${wordCount} từ (±10%)
 
 ĐỊNH DẠNG OUTPUT (BẮT BUỘC):
 Trả về theo format sau, phân tách bằng dấu "---":
@@ -780,10 +788,11 @@ Trả về theo format sau, phân tách bằng dấu "---":
 
 **LƯU Ý QUAN TRỌNG:**
 - Viết ĐẦY ĐỦ tất cả các phần từ đầu đến cuối
-- Bao gồm FAQ (3-5 câu hỏi thường gặp)
+- Bao gồm FAQ (3 câu hỏi thường gặp - ngắn gọn)
 - Kết luận rõ ràng với CTA
 - Không bỏ sót phần nào
-- Đảm bảo đạt đủ ${wordCount} từ
+- ⚠️ ĐỘ DÀI: ${wordCount} từ (±10%) - KHÔNG ĐƯỢC vượt quá ${Math.ceil(wordCount * 1.1)} từ
+- Viết súc tích, tránh dài dòng
 
 ---
 
@@ -847,6 +856,17 @@ Hãy viết nội dung chất lượng cao, tự nhiên, không nhồi nhét t�
             document.getElementById('actualWordCount').textContent = wordCount;
             document.getElementById('keywordDensity').textContent = keywordDensity + '%';
             document.getElementById('contentLength').textContent = contentLengthStatus;
+            
+            // Check if word count is too far from target
+            const targetWordCount = parseInt(document.getElementById('wordCount').value);
+            const deviation = Math.abs(wordCount - targetWordCount);
+            const deviationPercent = (deviation / targetWordCount * 100).toFixed(0);
+            
+            if (deviation > targetWordCount * 0.2) {
+                const wordCountCard = document.getElementById('actualWordCount').parentElement;
+                wordCountCard.style.background = 'linear-gradient(135deg, #f39c12 0%, #e67e22 100%)';
+                wordCountCard.title = `Lệch ${deviationPercent}% so với mục tiêu ${targetWordCount} từ`;
+            }
 
             // Add images to article if enabled
             const autoImages = document.getElementById('autoImages').checked;
@@ -1095,13 +1115,19 @@ Hãy viết nội dung chất lượng cao, tự nhiên, không nhồi nhét t�
                 improvements.push('Giảm mật độ từ khóa xuống 1.5-2.5% để tránh keyword stuffing (hiện tại: ' + density + '%)');
             }
 
-            // Analyze word count
-            if (wordCount >= 1500) {
-                strengths.push('Độ dài nội dung xuất sắc (' + wordCount + ' từ)');
-            } else if (wordCount >= 1000) {
-                strengths.push('Độ dài nội dung tốt (' + wordCount + ' từ)');
+            // Analyze word count vs target
+            const targetWordCount = parseInt(document.getElementById('wordCount').value);
+            const deviation = Math.abs(wordCount - targetWordCount);
+            const deviationPercent = (deviation / targetWordCount * 100).toFixed(0);
+            
+            if (deviation <= targetWordCount * 0.1) {
+                strengths.push('Độ dài nội dung chính xác (' + wordCount + ' từ, mục tiêu: ' + targetWordCount + ' từ)');
+            } else if (wordCount > targetWordCount * 1.2) {
+                improvements.push('Bài viết quá dài (' + wordCount + ' từ, mục tiêu: ' + targetWordCount + ' từ). Nên rút gọn ' + deviation + ' từ');
+            } else if (wordCount < targetWordCount * 0.8) {
+                improvements.push('Bài viết quá ngắn (' + wordCount + ' từ, mục tiêu: ' + targetWordCount + ' từ). Cần thêm ' + deviation + ' từ');
             } else {
-                improvements.push('Tăng độ dài nội dung lên ít nhất 1500 từ (hiện tại: ' + wordCount + ' từ)');
+                strengths.push('Độ dài nội dung tốt (' + wordCount + ' từ, lệch ' + deviationPercent + '% so với mục tiêu)');
             }
 
             // Check H1
